@@ -582,17 +582,24 @@ private struct EqualizerBars: View {
             GeometryReader { geo in
                 HStack(alignment: .bottom, spacing: 3) {
                     ForEach(0..<4, id: \.self) { index in
-                        let wave = (sin(time * (3.2 + Double(index) * 0.9) + Double(index) * 1.7) + 1) / 2
-                        let level = isActive ? 0.25 + 0.75 * wave : 0.2
                         Capsule()
-                            .fill(.white.opacity(isActive ? 0.85 : 0.25))
-                            .frame(height: max(3, geo.size.height * CGFloat(level)))
+                            .fill(Color.white.opacity(isActive ? 0.85 : 0.25))
+                            .frame(height: barHeight(index: index, time: time, available: geo.size.height))
                     }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
             }
         }
         .accessibilityHidden(true)
+    }
+
+    private func barHeight(index: Int, time: TimeInterval, available: CGFloat) -> CGFloat {
+        guard isActive else { return max(3, available * 0.2) }
+        let offset = Double(index)
+        let speed: Double = 3.2 + offset * 0.9
+        let wave: Double = (sin(time * speed + offset * 1.7) + 1) / 2
+        let level: Double = 0.25 + 0.75 * wave
+        return max(3, available * CGFloat(level))
     }
 }
 
