@@ -42,6 +42,7 @@ struct ContentView: View {
     
     // Static date mapping extracted from file headers (DD/MM/YYYY format)
     private let dateMap: [String: (day: Int, month: Int, year: Int)] = [
+        "GlassSheetFlowView": (5, 12, 2026),
         "ParallaxCarouselView": (8, 11, 2025),
         "UniqueLoadersGridView": (8, 11, 2025),
         "FullScreenDotFieldWave": (4, 10, 2025),
@@ -99,6 +100,7 @@ struct ContentView: View {
     
     // File path mapping for date extraction
     private let filePathMap: [String: String] = [
+        "GlassSheetFlowView": "legendary-Animo/Animations/GlassSheetFlowView.swift",
         "ParallaxCarouselView": "legendary-Animo/Carousels/ParallaxCarouselView.swift",
         "UniqueLoadersGridView": "legendary-Animo/Animations/UniqueLoadersGridView.swift",
         "FullScreenDotFieldWave": "legendary-Animo/Animations/FullScreenDotFieldWave.swift",
@@ -158,6 +160,11 @@ struct ContentView: View {
     private var demos: [DemoItem] {
         let items: [DemoItem] = [
             // Latest animations
+            createDemoItem(
+                row: RowView(icon: "🧊", title: "Glass Sheet Flow", desc: "Morphing multi-step bottom sheet with an arc dial"),
+                destination: wrappedDestination { GlassSheetFlowView() },
+                fileKey: "GlassSheetFlowView"
+            ),
             createDemoItem(
                 row: RowView(icon: "🌀", title: "Parallax Carousel", desc: "Drag the 3D ring of photos with parallax"),
                 destination: wrappedDestination { ParallaxCarouselView() },

@@ -38,6 +38,7 @@
 		D3A8B68D2A96778D005E69D4 /* Row.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3A8B68C2A96778D005E69D4 /* Row.swift */; };
 		D3A8B68F2A97C813005E69D4 /* gifs in Resources */ = {isa = PBXBuildFile; fileRef = D3A8B68E2A97C813005E69D4 /* gifs */; };
 		D3B5A0022F2B3CDE00A93651 /* UniqueLoadersGridView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3B5A0012F2B3CDE00A93651 /* UniqueLoadersGridView.swift */; };
+		D3C7B1022F8A10000051D1D3 /* GlassSheetFlowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3C7B1012F8A10000051D1D3 /* GlassSheetFlowView.swift */; };
 		D3EEB55E2A9A0E0A00528701 /* CirclesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3EEB55D2A9A0E0A00528701 /* CirclesView.swift */; };
 		D3F48AF42E8937BE0011A526 /* Circles3D.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3F48AF32E8937B40011A526 /* Circles3D.swift */; };
 		D3F48BC22E8D27050011A526 /* ChipsDrags.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3F48BC12E8D27000011A526 /* ChipsDrags.swift */; };
@@ -79,6 +80,7 @@
 		D3A8B68C2A96778D005E69D4 /* Row.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Row.swift; sourceTree = "<group>"; };
 		D3A8B68E2A97C813005E69D4 /* gifs */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = gifs; sourceTree = SOURCE_ROOT; };
 		D3B5A0012F2B3CDE00A93651 /* UniqueLoadersGridView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniqueLoadersGridView.swift; sourceTree = "<group>"; };
+		D3C7B1012F8A10000051D1D3 /* GlassSheetFlowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassSheetFlowView.swift; sourceTree = "<group>"; };
 		D3EEB55D2A9A0E0A00528701 /* CirclesView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CirclesView.swift; sourceTree = "<group>"; };
 		D3F48AF32E8937B40011A526 /* Circles3D.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Circles3D.swift; sourceTree = "<group>"; };
 		D3F48BC12E8D27000011A526 /* ChipsDrags.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChipsDrags.swift; sourceTree = "<group>"; };
@@ -125,6 +127,7 @@
 				D34AA3B82BCBA6A90076D619 /* RotatingDotsView.swift */,
 				D34674932BDAB5B600D967E2 /* BarLoaderView.swift */,
 				D3B5A0012F2B3CDE00A93651 /* UniqueLoadersGridView.swift */,
+				D3C7B1012F8A10000051D1D3 /* GlassSheetFlowView.swift */,
 			);
 			path = Animations;
 			sourceTree = "<group>";
@@ -272,6 +275,7 @@
 				D34674942BDAB5B600D967E2 /* BarLoaderView.swift in Sources */,
 				D3B8A2022F2CE2C90051D1D3 /* ParallaxCarouselView.swift in Sources */,
 				D3B5A0022F2B3CDE00A93651 /* UniqueLoadersGridView.swift in Sources */,
+				D3C7B1022F8A10000051D1D3 /* GlassSheetFlowView.swift in Sources */,
 				D3944ABD2A9923A8009F6BF0 /* DotsAnimPreview.swift in Sources */,
 				D3EEB55E2A9A0E0A00528701 /* CirclesView.swift in Sources */,
 				D3944AC42A9928A8009F6BF0 /* FireworksView.swift in Sources */,
