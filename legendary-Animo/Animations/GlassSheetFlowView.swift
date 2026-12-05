@@ -62,7 +62,8 @@ private struct Soundscape: Identifiable {
     ]
 }
 
-private let sheetAccent = Color(red: 0.76, green: 0.95, blue: 0.64)
+/// Monochrome theme: every highlight is white, hierarchy comes from opacity alone.
+private let sheetAccent = Color.white
 
 // MARK: - Demo screen
 
@@ -151,7 +152,7 @@ struct GlassSheetFlowView: View {
         HStack(alignment: .top, spacing: 12) {
             VStack(alignment: .leading, spacing: 5) {
                 Text(step.title)
-                    .font(.system(size: 20, weight: .semibold, design: .rounded))
+                    .font(.system(size: 20, weight: .semibold))
                     .foregroundStyle(.white)
                 Text(step.subtitle)
                     .font(.system(size: 13))
@@ -209,7 +210,7 @@ struct GlassSheetFlowView: View {
 
             Button { advance() } label: {
                 Text(didStart ? "Enjoy your session" : (isStarting ? "Starting…" : step.cta))
-                    .font(.system(size: 16, weight: .semibold, design: .rounded))
+                    .font(.system(size: 16, weight: .semibold))
                     .foregroundStyle(.black)
                     .frame(maxWidth: .infinity)
                     .frame(height: 52)
@@ -290,12 +291,19 @@ private struct GlassPanel: View {
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: 34, style: .continuous)
         shape
-            .fill(Color(white: 0.1).opacity(0.92))
+            .fill(
+                LinearGradient(
+                    colors: [Color(white: 0.17), Color(white: 0.07)],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+                .opacity(0.94)
+            )
             .background(.ultraThinMaterial, in: shape)
             .overlay(
                 shape.fill(
                     LinearGradient(
-                        colors: [.white.opacity(0.1), .white.opacity(0.0)],
+                        colors: [.white.opacity(0.06), .white.opacity(0.0)],
                         startPoint: .top,
                         endPoint: .center
                     )
@@ -323,7 +331,7 @@ private struct StepProgressBar: View {
         HStack(spacing: 6) {
             ForEach(0..<total, id: \.self) { index in
                 Capsule()
-                    .fill(index <= current ? sheetAccent : Color.white.opacity(0.12))
+                    .fill(index <= current ? Color.white.opacity(0.9) : Color.white.opacity(0.12))
                     .frame(height: 3)
             }
         }
@@ -386,12 +394,12 @@ private struct ArcDial: View {
                     Circle()
                         .fill(.white)
                         .frame(width: 24, height: 24)
-                        .shadow(color: sheetAccent.opacity(0.7), radius: 10)
+                        .shadow(color: .white.opacity(0.35), radius: 8)
                         .position(point(on: center, radius: radius, fraction: fraction))
 
                     VStack(spacing: -2) {
                         Text("\(minutes)")
-                            .font(.system(size: 54, weight: .semibold, design: .rounded))
+                            .font(.system(size: 54, weight: .semibold))
                             .monospacedDigit()
                             .foregroundStyle(.white)
                             .contentTransition(.numericText(value: Double(minutes)))
@@ -538,16 +546,16 @@ private struct SoundscapeCard: View {
         HStack(spacing: 14) {
             Image(systemName: sound.symbol)
                 .font(.system(size: 22))
-                .foregroundStyle(sheetAccent)
+                .foregroundStyle(.white.opacity(0.9))
                 .frame(width: 56, height: 56)
                 .background(
                     RoundedRectangle(cornerRadius: 16, style: .continuous)
-                        .fill(sheetAccent.opacity(0.12))
+                        .fill(.white.opacity(0.1))
                 )
 
             VStack(alignment: .leading, spacing: 4) {
                 Text(sound.name)
-                    .font(.system(size: 16, weight: .semibold, design: .rounded))
+                    .font(.system(size: 16, weight: .semibold))
                     .foregroundStyle(.white)
                 Text(sound.detail)
                     .font(.system(size: 13))
@@ -620,7 +628,7 @@ private struct LaunchSummary: View {
                     .trim(from: 0, to: ringProgress)
                     .stroke(sheetAccent, style: StrokeStyle(lineWidth: 8, lineCap: .round))
                     .rotationEffect(.degrees(-90))
-                    .shadow(color: sheetAccent.opacity(0.5), radius: 8)
+                    .shadow(color: .white.opacity(0.25), radius: 6)
 
                 if didStart {
                     Image(systemName: "checkmark")
@@ -630,7 +638,7 @@ private struct LaunchSummary: View {
                 } else {
                     VStack(spacing: -2) {
                         Text("\(minutes)")
-                            .font(.system(size: 34, weight: .semibold, design: .rounded))
+                            .font(.system(size: 34, weight: .semibold))
                             .foregroundStyle(.white)
                         Text("min")
                             .font(.system(size: 11, weight: .medium))
@@ -658,7 +666,7 @@ private struct SummaryChip: View {
         HStack(spacing: 5) {
             Image(systemName: symbol)
                 .font(.system(size: 10, weight: .semibold))
-                .foregroundStyle(sheetAccent)
+                .foregroundStyle(.white.opacity(0.55))
             Text(text)
                 .font(.system(size: 12, weight: .medium))
                 .foregroundStyle(.white.opacity(0.8))
@@ -681,14 +689,14 @@ private struct BackdropScreen: View {
         VStack(alignment: .leading, spacing: 18) {
             HStack(spacing: 12) {
                 Circle()
-                    .fill(sheetAccent.opacity(0.85))
+                    .fill(.white.opacity(0.2))
                     .frame(width: 40, height: 40)
                 VStack(alignment: .leading, spacing: 3) {
                     Text("Good evening")
                         .font(.system(size: 13))
                         .foregroundStyle(.white.opacity(0.5))
                     Text("Today's focus")
-                        .font(.system(size: 20, weight: .semibold, design: .rounded))
+                        .font(.system(size: 20, weight: .semibold))
                         .foregroundStyle(.white)
                 }
                 Spacer()
@@ -719,7 +727,7 @@ private struct BackdropScreen: View {
 
             Button(action: onOpen) {
                 Label("New focus session · \(minutes) min", systemImage: "plus")
-                    .font(.system(size: 16, weight: .semibold, design: .rounded))
+                    .font(.system(size: 16, weight: .semibold))
                     .foregroundStyle(.white)
                     .frame(maxWidth: .infinity)
                     .frame(height: 54)
@@ -739,7 +747,7 @@ private struct BackdropScreen: View {
                 .font(.system(size: 12))
                 .foregroundStyle(.white.opacity(0.45))
             Text(value)
-                .font(.system(size: 28, weight: .semibold, design: .rounded))
+                .font(.system(size: 28, weight: .semibold))
                 .foregroundStyle(.white)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
